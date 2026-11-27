@@ -1,0 +1,219 @@
+{
+  "revision": "9e8d25b9fe1b8eac878b3e3b6a9d205a06b6f653",
+  "archiveSha256": "a249d4a5ece39e5f5cf4a9a1f144b01098fd32f123daf15efbd946736bc321aa",
+  "categories": [
+    {
+      "id": "sample",
+      "title": {
+        "ja": "入門",
+        "en": "Sample"
+      },
+      "problems": [
+        {
+          "id": "aplusb"
+        }
+      ]
+    },
+    {
+      "id": "data_structure",
+      "title": {
+        "ja": "データ構造",
+        "en": "Data Structure"
+      },
+      "problems": [
+        {
+          "id": "unionfind",
+          "output": {
+            "ja": "各 $t_i = 1$ のクエリについて、頂点 $u_i$ と $v_i$ が連結なら $1$、そうでなければ $0$ を、クエリの順に 1 行ずつ出力してください。$t_i = 0$ のクエリには出力しません。",
+            "en": "For each query with $t_i = 1$, print $1$ if vertices $u_i$ and $v_i$ are connected, or $0$ otherwise. Print one line per such query, in order. Queries with $t_i = 0$ produce no output."
+          }
+        },
+        {
+          "id": "static_range_sum",
+          "output": {
+            "ja": "各クエリについて、半開区間 $[l_i, r_i)$ の要素の和を、クエリの順に 1 行ずつ出力してください。",
+            "en": "For each query, print the sum of the elements in the half-open range $[l_i, r_i)$ on its own line, in query order."
+          }
+        },
+        {
+          "id": "point_add_range_sum",
+          "output": {
+            "ja": "種類 $1$ のクエリごとに、半開区間 $[l,r)$ の要素の和を 1 行ずつ出力してください。",
+            "en": "For each type $1$ query, print the sum over $[l,r)$ on its own line."
+          }
+        },
+        {
+          "id": "staticrmq",
+          "output": {
+            "ja": "クエリごとに、半開区間 $[l,r)$ の最小値を 1 行ずつ出力してください。",
+            "en": "For each query, print the minimum over $[l,r)$ on its own line."
+          }
+        },
+        {
+          "id": "range_affine_range_sum",
+          "output": {
+            "ja": "種類 $1$ のクエリごとに、区間和を $998244353$ で割った余りを 1 行ずつ出力してください。",
+            "en": "For each type $1$ query, print the range sum modulo $998244353$ on its own line."
+          }
+        },
+        {
+          "id": "queue_operate_all_composite",
+          "output": {
+            "ja": "種類 $2$ のクエリごとに、列の先頭から順に関数を適用した結果を $998244353$ で割った余りを 1 行ずつ出力してください。",
+            "en": "For each type $2$ query, print the result of applying the functions from front to back, modulo $998244353$."
+          }
+        },
+        {
+          "id": "line_add_get_min",
+          "output": {
+            "ja": "種類 $1$ のクエリごとに、指定された $x=p$ での最小値を 1 行ずつ出力してください。",
+            "en": "For each type $1$ query, print the minimum value at $x=p$ on its own line."
+          }
+        }
+      ]
+    },
+    {
+      "id": "graph",
+      "title": {
+        "ja": "グラフ",
+        "en": "Graph"
+      },
+      "problems": [
+        {
+          "id": "shortest_path"
+        },
+        {
+          "id": "minimum_spanning_tree"
+        },
+        {
+          "id": "maximum_independent_set"
+        }
+      ]
+    },
+    {
+      "id": "tree",
+      "title": {
+        "ja": "木",
+        "en": "Tree"
+      },
+      "problems": [
+        {
+          "id": "lca",
+          "output": {
+            "ja": "各クエリについて、2 頂点の最も深い共通祖先の頂点番号を 1 行ずつ出力してください。",
+            "en": "Print the vertex number of the lowest common ancestor for each query, one per line."
+          }
+        }
+      ]
+    },
+    {
+      "id": "string",
+      "title": {
+        "ja": "文字列",
+        "en": "String"
+      },
+      "problems": [
+        {
+          "id": "zalgorithm"
+        },
+        {
+          "id": "number_of_substrings"
+        }
+      ]
+    },
+    {
+      "id": "number_theory",
+      "title": {
+        "ja": "整数論",
+        "en": "Number Theory"
+      },
+      "problems": [
+        {
+          "id": "sum_of_floor_of_linear",
+          "output": {
+            "ja": "各ケースについて、指定された床関数の和を 1 行ずつ出力してください。",
+            "en": "Print the requested sum of floors on its own line for each case."
+          }
+        },
+        {
+          "id": "factorize"
+        },
+        {
+          "id": "min_of_mod_of_linear",
+          "output": {
+            "ja": "各ケースについて、取りうる余りの最小値を 1 行ずつ出力してください。",
+            "en": "For each case, print the smallest attainable remainder on its own line."
+          }
+        }
+      ]
+    },
+    {
+      "id": "linear_algebra",
+      "title": {
+        "ja": "線形代数",
+        "en": "Linear Algebra"
+      },
+      "problems": [
+        {
+          "id": "matrix_det",
+          "output": {
+            "ja": "行列式を $998244353$ で割った余りを出力してください。",
+            "en": "Print the determinant modulo $998244353$."
+          }
+        },
+        {
+          "id": "pow_of_matrix"
+        }
+      ]
+    },
+    {
+      "id": "polynomial",
+      "title": {
+        "ja": "多項式",
+        "en": "Polynomial"
+      },
+      "problems": [
+        {
+          "id": "inv_of_formal_power_series"
+        }
+      ]
+    },
+    {
+      "id": "enumerative_combinatorics",
+      "title": {
+        "ja": "数え上げ",
+        "en": "Enumerative Combinatorics"
+      },
+      "problems": [
+        {
+          "id": "number_of_subsequences",
+          "output": {
+            "ja": "空でない相異なる部分列の個数を $998244353$ で割った余りを出力してください。",
+            "en": "Print the number of distinct nonempty subsequences modulo $998244353$."
+          }
+        },
+        {
+          "id": "stirling_number_of_the_second_kind"
+        },
+        {
+          "id": "partition_function"
+        }
+      ]
+    },
+    {
+      "id": "other",
+      "title": {
+        "ja": "その他",
+        "en": "Other"
+      },
+      "problems": [
+        {
+          "id": "longest_increasing_subsequence"
+        },
+        {
+          "id": "kth_term_of_linearly_recurrent_sequence"
+        }
+      ]
+    }
+  ]
+}

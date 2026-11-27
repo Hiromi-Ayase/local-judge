@@ -1,0 +1,12 @@
+Library Checker problem data
+Copyright 2024 Kohei Morita and the Library Checker contributors.
+Source: https://github.com/yosupo06/library-checker-problems
+License: Apache License 2.0 (LICENSE.txt in the generated problem directory).
+
+Each problem.json links to its pinned upstream sources. Local Judge renders the
+Japanese and English statements and adds an Output section where needed.
+Official inputs and answers are verified against the upstream SHA-256 hashes.
+Special checkers are compiled from the upstream C++ sources for WebAssembly;
+see TESTLIB-LICENSE.txt for the testlib notice and WASI adaptation.
+
+The starter programs come from the Local Judge library/ directory and are MIT licensed.
