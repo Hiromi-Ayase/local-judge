@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import { existsSync, readFileSync } from "node:fs";
 import { compressPagesCases } from "./scripts/compress-pages-cases.mjs";
 import { defineConfig, type Plugin } from "vite";
@@ -5,6 +6,8 @@ import { defineConfig, type Plugin } from "vite";
 function pagesIsolation(): Plugin {
   const script = "coi-serviceworker.js";
   const vendor = new URL("./vendor/coi-serviceworker/", import.meta.url);
+  const source = readFileSync(new URL(script, vendor));
+  const version = createHash("sha256").update(source).digest("hex").slice(0, 12);
   return {
     name: "pages-cross-origin-isolation",
     apply: "build",
@@ -15,7 +18,7 @@ function pagesIsolation(): Plugin {
       return [
         {
           tag: "script",
-          attrs: { src: "./" + script },
+          attrs: { src: `./${script}?v=${version}` },
           injectTo: "head-prepend",
         },
       ];
@@ -24,7 +27,7 @@ function pagesIsolation(): Plugin {
       this.emitFile({
         type: "asset",
         fileName: script,
-        source: readFileSync(new URL(script, vendor)),
+        source,
       });
       this.emitFile({
         type: "asset",
