@@ -527,6 +527,13 @@ export function App({ catalog }: { catalog: Catalog }) {
         <footer className="site-footer">
           <div className="footer-inner">
             <span className="footer-name">Local Judge</span>
+            <a
+              href="https://github.com/Hiromi-Ayase/local-judge"
+              target="_blank"
+              rel="noreferrer"
+            >
+              {t.githubRepository} <span aria-hidden="true">↗</span>
+            </a>
             <a href="https://github.com/yosupo06/library-checker-problems">
               {t.problemSource} <span aria-hidden="true">↗</span>
             </a>

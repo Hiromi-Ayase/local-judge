@@ -358,11 +358,11 @@ textarea:focus-visible {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  justify-content: space-between;
   gap: 10px 24px;
   padding: 18px 0;
 }
 .footer-name {
+  margin-inline-end: auto;
   font: 650 15px var(--mono);
   color: var(--pine);
 }
