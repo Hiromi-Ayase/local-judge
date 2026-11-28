@@ -1,11 +1,9 @@
-import type { CompileReply, CompileRequest } from "./protocol";
+import { serveCompiler } from "../compiler";
+import { JudgeError } from "../../judge/types";
 import type * as Toolchain from "@yowasp/clang";
 import { atcoder } from "./acl";
 import stdcxx from "./include/bits/stdc++.h?raw";
-const send = (reply: CompileReply) => self.postMessage(reply);
-self.onmessage = async ({
-  data: { files, compilerURL },
-}: MessageEvent<CompileRequest>) => {
+serveCompiler(async ({ files, base }, compiling, loading) => {
   let diagnostics = "",
     lastProgress = -1;
   const decoder = new TextDecoder();
@@ -17,7 +15,9 @@ self.onmessage = async ({
   }
   let clang: typeof Toolchain | undefined;
   try {
-    clang = (await import(/* @vite-ignore */ compilerURL)) as typeof Toolchain;
+    clang = (await import(
+      /* @vite-ignore */ new URL("clang.js", base).href
+    )) as typeof Toolchain;
     const command = clang.commands["clang++"];
     await command(
       undefined,
@@ -25,12 +25,12 @@ self.onmessage = async ({
       {
         fetchProgress: ({ doneLength, totalLength }) => {
           const percent = Math.floor((100 * doneLength) / totalLength);
-          if (percent !== lastProgress) send({ kind: "loading", percent });
+          if (percent !== lastProgress) loading(percent);
           lastProgress = percent;
         },
       },
     );
-    send({ kind: "compiling" });
+    compiling();
     const artifacts = await command(
       [
         "-std=c++17",
@@ -54,15 +54,10 @@ self.onmessage = async ({
     const executable = artifacts?.["program.wasm"];
     if (!(executable instanceof Uint8Array))
       throw Error("No WebAssembly executable was produced.");
-    send({
-      kind: "compiled",
-      module: await WebAssembly.compile(new Uint8Array(executable)),
-    });
+    return { module: await WebAssembly.compile(new Uint8Array(executable)) };
   } catch (error) {
-    send({
-      kind: "error",
-      verdict: clang && error instanceof clang.Exit ? "CE" : "IE",
-      message: diagnostics.trim() || String(error),
-    });
+    if (clang && error instanceof clang.Exit)
+      throw new JudgeError("CE", diagnostics.trim() || String(error));
+    throw error;
   }
-};
+});

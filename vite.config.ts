@@ -46,7 +46,7 @@ export default defineConfig(async ({ isPreview }) => {
       throw Error("問題データを生成してください: pnpm problems:sync");
     await Promise.all([
       import("./scripts/prepare-toolchain.mjs"),
-      import("./scripts/prepare-forge.mjs"),
+      import("./scripts/prepare-runtimes.mjs"),
     ]);
   }
   const headers = {

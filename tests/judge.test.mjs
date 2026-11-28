@@ -35,7 +35,7 @@ async function compile(worker, files) {
     worker.once("error", reject);
     worker.postMessage({
       files,
-      compilerURL: new URL("toolchain/clang.js", site).href,
+      base: new URL("toolchain/", site).href,
     });
   });
 }
@@ -43,7 +43,12 @@ async function execute(module, input, outputBytes = 131072) {
   const worker = await startWorker(undefined, "runner");
   try {
     const ready = once(worker, "message");
-    worker.postMessage({ kind: "prepare", module, input, outputBytes });
+    worker.postMessage({
+      kind: "prepare",
+      program: { module },
+      input,
+      outputBytes,
+    });
     assert.equal((await ready)[0].kind, "ready");
     const done = once(worker, "message");
     worker.postMessage({ kind: "execute" });
@@ -62,20 +67,20 @@ test(
       optimizeDeps: { noDiscovery: true, include: [] },
     });
     t.after(() => server.close());
-    const engine = await fetchFromVite(
+    const toolchain = await fetchFromVite(
       server,
-      new URL("../public/toolchain/forge/engine.js", import.meta.url),
+      new URL("../public/toolchain/clang.js", import.meta.url),
     );
-    assert.equal(engine.status, 200);
+    assert.equal(toolchain.status, 200);
     assert.equal(
-      engine.headers.get("Cross-Origin-Opener-Policy"),
+      toolchain.headers.get("Cross-Origin-Opener-Policy"),
       "same-origin",
     );
     assert.equal(
-      engine.headers.get("Cross-Origin-Embedder-Policy"),
+      toolchain.headers.get("Cross-Origin-Embedder-Policy"),
       "require-corp",
     );
-    assert.match(await engine.text(), /openEngine/);
+    assert.match(await toolchain.text(), /runLLVM/);
     t.mock.method(globalThis, "fetch", (url) => fetchFromVite(server, url));
     const { commands } = await import("../public/toolchain/clang.js");
     const compileCpp = commands["clang++"];
@@ -113,7 +118,7 @@ test(
       ["-4", "-4"],
       ["", "0"],
     ]) {
-      const result = await execute(compiled.module, input);
+      const result = await execute(compiled.program.module, input);
       assert.equal(result.status, "OK");
       assert.ok(matches(result.output, expected));
       assert.equal(result.stderr, "log");
@@ -237,7 +242,10 @@ int main() {
         "#include <bits/stdc++.h>\n#ifndef __clang__\n#error expected Clang\n#endif\n",
     });
     assert.equal(built.kind, "compiled", built.message);
-    const result = await execute(built.module, "2147483646 2147483646\n");
+    const result = await execute(
+      built.program.module,
+      "2147483646 2147483646\n",
+    );
     assert.equal(result.status, "OK", result.message);
     assert.equal(result.output, "2 1\n");
     assert.equal(result.stderr, "ok");
@@ -264,7 +272,7 @@ int main() {
     const built = await compile(await startWorker(t, "compiler"), files);
     assert.equal(built.kind, "compiled", built.message);
     const n = (1n << 64n) - 1n;
-    const result = await execute(built.module, n + "\n");
+    const result = await execute(built.program.module, n + "\n");
     assert.equal(result.status, "OK", result.message);
     assert.equal(
       result.output,
@@ -320,7 +328,7 @@ test("each C++ starter passes its official samples through the problem's checker
       assert.equal(built.kind, "compiled", built.message);
       return {
         runCase: (input, limits) =>
-          execute(built.module, input, limits.outputBytes),
+          execute(built.program.module, input, limits.outputBytes),
       };
     },
   };

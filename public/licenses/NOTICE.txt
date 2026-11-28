@@ -3,6 +3,7 @@ YoWASP: https://github.com/YoWASP/clang (YOWASP-LICENSE.txt)
 LLVM, Clang, LLD and libc++: https://llvm.org/ (LLVM-LICENSE.txt)
 WASI libc: https://github.com/WebAssembly/wasi-libc (WASI-LIBC-LICENSE.txt)
 Browser WASI shim 0.4.2: https://github.com/bjorn3/browser_wasi_shim (browser-wasi-shim.txt)
+fflate 0.8.3: https://github.com/101arrowz/fflate (fflate.txt)
 The bundled YoWASP loader is adapted to read locally hosted gzip-compressed resources.
 
 AtCoder Library v1.6 (CC0-1.0): https://github.com/atcoder/ac-library/releases/tag/v1.6
@@ -10,4 +11,4 @@ See AC-LIBRARY-LICENSE.txt.
 
 Frontend dependency notices are generated in licenses/frontend.md in the build.
 frontend-MIT.txt includes the Astryx, StyleX and React CodeMirror notices.
-Rust, Java and Python toolchain notices are under toolchain/forge/notices/ in the build.
+Rust, Java and Python toolchain notices are under toolchain/notices/ in the build.
