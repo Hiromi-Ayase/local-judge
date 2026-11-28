@@ -7,6 +7,7 @@ node_modules/
 *.tsbuildinfo
 
 # Problem import staging and local execution
+/.cache/library-checker/
 /.casebench-import-*/
 /.sites-runtime/
 __pycache__/

@@ -30,9 +30,26 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
-      - run: pnpm problems:sync
+      - name: Restore prepared Library Checker problems
+        id: problems
+        uses: actions/cache/restore@v6
+        with:
+          path: .cache/library-checker
+          key: problems-v1-${{ runner.os }}-${{ hashFiles('scripts/import_problems.py', 'scripts/compile-checker.mjs', 'scripts/render-statement.mjs', 'pnpm-lock.yaml') }}-${{ hashFiles('catalog.json') }}
+          restore-keys: |
+            problems-v1-${{ runner.os }}-${{ hashFiles('scripts/import_problems.py', 'scripts/compile-checker.mjs', 'scripts/render-statement.mjs', 'pnpm-lock.yaml') }}-
+      - name: Sync problems and starters
+        run: pnpm problems:sync
+      - name: Save prepared Library Checker problems
+        if: steps.problems.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v6
+        with:
+          path: .cache/library-checker
+          key: ${{ steps.problems.outputs.cache-primary-key }}
       - name: Build and test the Pages site
-        run: pnpm test
+        run: |
+          python3 -m unittest discover -s tests -p 'test_*.py'
+          pnpm test
         env:
           LOCAL_JUDGE_PAGES: "true"
       - uses: actions/upload-pages-artifact@v4
